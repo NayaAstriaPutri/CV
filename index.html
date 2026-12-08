@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9e8">
+  <meta name="description" content="Portofolio Naya Astria Putri, mahasiswa Bisnis Digital Universitas Kuningan yang belajar membuat aplikasi desktop dengan Python.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Naya Astria Putri | Portofolio">
+  <meta property="og:description" content="Kenali Naya Astria Putri, mahasiswa Bisnis Digital yang belajar teknologi dan digital marketing.">
+  <meta property="og:image" content="assets/foto-profil.jpg">
+  <title>Naya Astria Putri, Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffaf0;
+      --surface: #fffdf8;
+      --ink: #292b23;
+      --muted: #65665b;
+      --line: #e8e2d2;
+      --yellow: #f5df8b;
+      --yellow-deep: #594813;
+      --pink: #f4c8cb;
+      --pink-deep: #63363b;
+      --green: #475b48;
+      --font-body: "DM Sans", "Segoe UI", sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
+      --page-width: 1080px;
+      --header-height: 76px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 18px);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      background-image: radial-gradient(#dfd3b6 0.65px, transparent 0.65px);
+      background-size: 19px 19px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #9a6b27;
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 8px;
+      left: 8px;
+      transform: translateY(-160%);
+      border-radius: 4px;
+      background: var(--ink);
+      color: white;
+      padding: 8px 12px;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .wrap {
+      width: min(var(--page-width), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(75 70 50 / 12%);
+      background: rgb(255 250 240 / 94%);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-row {
+      display: flex;
+      min-height: var(--header-height);
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid #d5bd68;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--yellow-deep);
+      font-family: var(--font-display);
+      font-size: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.4vw, 28px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    main {
+      overflow: clip;
+    }
+
+    .hero {
+      display: grid;
+      min-height: min(690px, calc(100svh - var(--header-height)));
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      align-items: center;
+      gap: clamp(36px, 8vw, 100px);
+      padding-block: 76px 84px;
+    }
+
+    .eyebrow,
+    .section-kicker {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 660px;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 82px);
+      font-weight: 500;
+      line-height: 1.03;
+    }
+
+    .hero h1 span {
+      color: #966c1a;
+      font-style: italic;
+    }
+
+    .hero-summary {
+      max-width: 520px;
+      margin: 22px 0 0;
+      color: #48493f;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-meta span::before {
+      width: 7px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #6f8666;
+      content: "";
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      padding: 10px 17px;
+      background: var(--ink);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #44463a;
+    }
+
+    .button.secondary {
+      border-color: #b7ad94;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button.secondary:hover {
+      background: #fff5d8;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      width: min(100%, 350px);
+      justify-self: center;
+      padding: 14px 14px 28px;
+      background: var(--surface);
+      box-shadow: 0 14px 36px rgb(61 51 24 / 10%);
+      transform: rotate(2deg);
+    }
+
+    .portrait-wrap::before {
+      position: absolute;
+      z-index: -1;
+      inset: -14px 18px 20px -17px;
+      border: 1px solid #dcb4b3;
+      background: var(--pink);
+      content: "";
+      transform: rotate(-5deg);
+    }
+
+    .portrait-frame {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #f2e7cb;
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 27%;
+    }
+
+    .portrait-frame img[hidden] {
+      display: none;
+    }
+
+    .portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow);
+      color: var(--yellow-deep);
+      font-family: var(--font-display);
+      font-size: 72px;
+    }
+
+    .portrait-caption {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .section {
+      padding-block: 76px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 46px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .section-index {
+      color: #947425;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+      gap: clamp(28px, 8vw, 100px);
+      align-items: start;
+    }
+
+    .about-copy {
+      max-width: 650px;
+      margin: 0;
+      color: #48493f;
+      font-size: 17px;
+    }
+
+    .about-note {
+      border-left: 3px solid var(--pink);
+      padding: 3px 0 3px 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-note strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 52px;
+    }
+
+    .skill-group h3 {
+      margin: 0 0 13px;
+      font-size: 15px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .badge {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      border: 1px solid #ded5bf;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: rgb(255 253 248 / 74%);
+      color: #414238;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .badge.highlight {
+      border-color: #e4b7bb;
+      background: #fbe4e4;
+      color: var(--pink-deep);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+    }
+
+    .timeline-column h3 {
+      margin: 0 0 16px;
+      font-size: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      border-top: 1px solid var(--line);
+      padding: 17px 0 5px 18px;
+    }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 25px;
+      left: 0;
+      width: 7px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #d29699;
+      content: "";
+    }
+
+    .timeline-item h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .timeline-item p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-section {
+      background: #f6e8b5;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(300px, 1.15fr);
+      gap: clamp(32px, 7vw, 86px);
+      align-items: start;
+    }
+
+    .contact-copy p:not(.section-kicker) {
+      max-width: 390px;
+      color: #4d493b;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list a {
+      width: fit-content;
+      color: #34372d;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration-color: #aa8d43;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 13px;
+      padding: 21px;
+      border: 1px solid rgb(61 56 40 / 17%);
+      background: rgb(255 253 248 / 78%);
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 5px;
+      color: #414238;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid #c9c1ae;
+      border-radius: 2px;
+      padding: 10px 11px;
+      background: #fffefa;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .contact-form textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .contact-form .button {
+      justify-self: start;
+      cursor: pointer;
+    }
+
+    .form-status {
+      min-height: 1.5em;
+      margin: 0;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .site-footer {
+      padding-block: 20px;
+      background: #f6e8b5;
+      color: #5b584a;
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      border-top: 1px solid rgb(61 56 40 / 17%);
+      padding-top: 17px;
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --header-height: 68px;
+      }
+
+      .wrap {
+        width: min(var(--page-width), calc(100% - 36px));
+      }
+
+      .nav-row {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        padding-block: 8px 9px;
+      }
+
+      .brand-mark {
+        width: 30px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: minmax(0, 1fr) minmax(150px, 0.72fr);
+        gap: 24px;
+        padding-block: 58px 66px;
+      }
+
+      .hero h1 {
+        font-size: clamp(44px, 8vw, 64px);
+      }
+
+      .hero-summary {
+        font-size: 16px;
+      }
+
+      .portrait-wrap {
+        width: min(100%, 280px);
+      }
+
+      .section {
+        padding-block: 60px;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+        padding-block: 46px 58px;
+      }
+
+      .hero h1 {
+        max-width: 420px;
+        font-size: clamp(46px, 14vw, 62px);
+      }
+
+      .hero-summary {
+        max-width: 440px;
+      }
+
+      .portrait-wrap {
+        width: min(76%, 280px);
+      }
+
+      .skills-layout,
+      .timeline {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .section-heading {
+        gap: 10px;
+      }
+
+      .contact-form {
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <!-- Navigasi utama -->
+  <header class="site-header">
+    <nav class="wrap nav-row" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Naya Astria Putri, beranda">
+        <span class="brand-mark" aria-hidden="true">NP</span>
+        <span>Naya Astria Putri</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#perjalanan">Perjalanan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <!-- Hero dan foto profil -->
+    <section class="hero wrap" id="beranda" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Mahasiswa Bisnis Digital · Kuningan</p>
+        <h1 id="hero-title">Halo, aku <span>nanayy.</span></h1>
+        <p class="hero-summary">Mahasiswa Bisnis Digital yang sedang belajar membuat aplikasi desktop dan membangun usaha kuliner.</p>
+        <div class="hero-meta" aria-label="Status dan lokasi">
+          <span>Semester 3</span>
+          <span>Terbuka untuk freelance</span>
+          <span>Kuningan, Jawa Barat</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#kontak">Mari terhubung</a>
+          <a class="button secondary" href="#tentang">Kenali saya</a>
+        </div>
+      </div>
+      <figure class="portrait-wrap">
+        <div class="portrait-frame">
+          <img
+            src="assets/foto-profil.jpg"
+            alt="Foto Naya Astria Putri"
+            onerror="this.hidden=true; this.nextElementSibling.style.display='flex'"
+          >
+          <div class="portrait-fallback" aria-hidden="true">NP</div>
+        </div>
+        <figcaption class="portrait-caption">senang berkenalan :)</figcaption>
+      </figure>
+    </section>
+
+    <!-- Ringkasan pribadi -->
+    <section class="section" id="tentang" aria-labelledby="tentang-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-index">01</span>
+          <h2 id="tentang-title">Tentang saya</h2>
+        </div>
+        <div class="about-grid">
+          <p class="about-copy">Saya Naya, mahasiswa Bisnis Digital Universitas Kuningan angkatan 2025. Saya sedang mempelajari pembuatan aplikasi desktop dengan Python dan memanfaatkan ekosistem GitHub dalam proses belajar. Saat ini, saya berfokus mendukung usaha orang tua melalui digital marketing, dan saya juga memiliki pengalaman berjualan di bidang F&amp;B. Saya senang memasak dan membaca.</p>
+          <aside class="about-note">
+            <strong>Yang sedang saya tekuni</strong>
+            Digital marketing, belajar Python, dan mengembangkan usaha kuliner keluarga.
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section class="section" id="keahlian" aria-labelledby="keahlian-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-index">02</span>
+          <h2 id="keahlian-title">Hal yang saya kuasai</h2>
+        </div>
+        <div class="skills-layout">
+          <div class="skill-group">
+            <h3>Hard skill</h3>
+            <div class="badges">
+              <span class="badge highlight">Digital marketing</span>
+              <span class="badge highlight">Konten · menengah</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Tools &amp; teknologi</h3>
+            <div class="badges">
+              <span class="badge">GitHub</span>
+              <span class="badge">Python</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Soft skill</h3>
+            <div class="badges">
+              <span class="badge">Kerja sama tim</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Bahasa</h3>
+            <div class="badges">
+              <span class="badge">Bahasa Inggris · menengah</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pendidikan dan pengalaman -->
+    <section class="section" id="perjalanan" aria-labelledby="perjalanan-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-index">03</span>
+          <h2 id="perjalanan-title">Perjalanan saya</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-column">
+            <h3>Pendidikan</h3>
+            <article class="timeline-item">
+              <h4>Universitas Kuningan</h4>
+              <p>S1 Bisnis Digital · 2025–sekarang</p>
+              <p>IPK 4 · Organisasi akademik</p>
+            </article>
+            <article class="timeline-item">
+              <h4>SMK Muhammadiyah 2 Kuningan</h4>
+            </article>
+          </div>
+          <div class="timeline-column">
+            <h3>Pengalaman</h3>
+            <article class="timeline-item">
+              <h4>Himpunan Bisnis Digital</h4>
+              <p>2025</p>
+            </article>
+            <article class="timeline-item">
+              <h4>Usaha F&amp;B</h4>
+              <p>Pengalaman berjualan di bidang makanan dan minuman.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak dan formulir email -->
+    <section class="section contact-section" id="kontak" aria-labelledby="kontak-title">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="section-kicker">Punya ide atau ingin ngobrol?</p>
+          <div class="section-heading">
+            <span class="section-index">04</span>
+            <h2 id="kontak-title">Sapa saya</h2>
+          </div>
+          <p>Saya terbuka untuk berkenalan, bertukar ide, dan kesempatan freelance.</p>
+          <ul class="contact-list">
+            <li><a href="mailto:nayaastriaputi@gmail.com">nayaastriaputi@gmail.com</a></li>
+            <li><a href="https://wa.me/62895807006006" target="_blank" rel="noopener noreferrer">WhatsApp · 0895 8070 06006</a></li>
+            <li><a href="https://github.com/NayaAstriaPutri" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.instagram.com/l_nnayy?lqvp=MW5rcDdmZXhyangxcA==" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@nayyluvvv6" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label for="visitor-name">Nama</label>
+          <input id="visitor-name" name="name" autocomplete="name" required>
+          <label for="visitor-email">Email</label>
+          <input id="visitor-email" name="email" type="email" autocomplete="email" required>
+          <label for="visitor-message">Pesan</label>
+          <textarea id="visitor-message" name="message" required></textarea>
+          <button class="button" type="submit">Kirim lewat email</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer dengan tahun otomatis -->
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© <span id="current-year"></span> Naya Astria Putri</span>
+      <span>Dibuat dengan hati di Kuningan.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    document.getElementById("contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const subject = `Pesan portofolio dari ${formData.get("name")}`;
+      const body = [
+        `Nama: ${formData.get("name")}`,
+        `Email: ${formData.get("email")}`,
+        "",
+        formData.get("message")
+      ].join("\n");
+      const mailto = `mailto:nayaastriaputi@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById("form-status").textContent = "Aplikasi email akan dibuka untuk mengirim pesan.";
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
